@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เที่ยวทั่วไทย ไปด้วยกัน | Unseen Thailand</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Sky 500
+                        secondary: '#f59e0b', // Amber 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide scrollbar for clean horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-map-location-dot text-primary text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl text-gray-900">Thai<span class="text-primary">Travel</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary transition font-medium">หน้าแรก</a>
+                    <a href="#explore" class="text-gray-600 hover:text-primary transition font-medium">ค้นหาสถานที่</a>
+                    <a href="#food" class="text-gray-600 hover:text-primary transition font-medium">อาหารท้องถิ่น</a>
+                    <a href="#airports" class="text-gray-600 hover:text-primary transition font-medium">สนามบิน</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">หน้าแรก</a>
+                <a href="#explore" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">ค้นหาสถานที่</a>
+                <a href="#food" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">อาหารท้องถิ่น</a>
+                <a href="#airports" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">สนามบิน</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Thailand Cover" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div> <!-- Overlay -->
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg fade-in">
+                เปิดประสบการณ์ใหม่<br>เที่ยวทั่วไทยไปกับเรา
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 drop-shadow-md fade-in" style="animation-delay: 0.2s;">
+                ค้นพบสถานที่ท่องเที่ยวลับ อาหารท้องถิ่นเลิศรส และข้อมูลการเดินทางครอบคลุมทุกจังหวัด
+            </p>
+            <a href="#explore" class="inline-block bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform transition hover:-translate-y-1 fade-in" style="animation-delay: 0.4s;">
+                เริ่มค้นหาสถานที่ <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Explore System (Interactive Section) -->
+    <section id="explore" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ค้นหาสถานที่ท่องเที่ยวเชิงลึก</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">เลือกภูมิภาค จังหวัด และอำเภอ เพื่อดูข้อมูลสถานที่ท่องเที่ยวเด่นๆ อาหารแนะนำ และสนามบินที่ให้บริการ (แสดงข้อมูลตัวอย่าง 4 ภูมิภาคหลัก)</p>
+            </div>
+
+            <!-- Interactive Filters -->
+            <div class="bg-gray-50 p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 mb-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Region -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">1. เลือกภูมิภาค</label>
+                        <select id="region-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                            <option value="">-- กรุณาเลือกภูมิภาค --</option>
+                            <option value="north">ภาคเหนือ</option>
+                            <option value="central">ภาคกลาง</option>
+                            <option value="northeast">ภาคตะวันออกเฉียงเหนือ</option>
+                            <option value="south">ภาคใต้</option>
+                        </select>
+                    </div>
+                    <!-- Province -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">2. เลือกจังหวัด</label>
+                        <select id="province-select" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-gray-100 disabled:opacity-50">
+                            <option value="">-- กรุณาเลือกภูมิภาคก่อน --</option>
+                        </select>
+                    </div>
+                    <!-- District -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">3. เลือกอำเภอ</label>
+                        <select id="district-select" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-gray-100 disabled:opacity-50">
+                            <option value="">-- กรุณาเลือกจังหวัดก่อน --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Results Area -->
+            <div id="results-area" class="hidden min-h-[400px]">
+                
+                <!-- Info Header (Province info) -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center bg-blue-50 border border-blue-100 p-6 rounded-xl mb-8 fade-in">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2" id="res-location-title">จังหวัด - อำเภอ</h3>
+                        <p class="text-gray-600"><i class="fa-solid fa-utensils text-secondary mr-2"></i> <strong>อาหารท้องถิ่นแนะนำ:</strong> <span id="res-food">...</span></p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-white border border-gray-200 shadow-sm text-gray-700">
+                            <i class="fa-solid fa-plane-departure text-primary mr-2"></i> สนามบิน: <span id="res-airport" class="ml-1">...</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Province History -->
+                <div class="bg-white border border-gray-100 p-5 md:p-6 rounded-xl shadow-sm mb-8 fade-in">
+                    <h4 class="text-lg font-bold text-gray-800 mb-2 border-l-4 border-secondary pl-3">ประวัติจังหวัดโดยสังเขป</h4>
+                    <p id="res-history" class="text-gray-600 leading-relaxed text-sm md:text-base">...</p>
+                </div>
+
+                <!-- Attractions Grid -->
+                <h4 class="text-xl font-bold text-gray-800 mb-6 border-l-4 border-primary pl-3">สถานที่ท่องเที่ยวในอำเภอนี้</h4>
+                <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards injected by JS -->
+                </div>
+                
+                <!-- No data fallback -->
+                <div id="no-attractions" class="hidden text-center py-12 bg-gray-50 rounded-xl border border-dashed border-gray-300">
+                    <i class="fa-solid fa-person-hiking text-4xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500">กำลังรวบรวมข้อมูลสถานที่ท่องเที่ยวสำหรับอำเภอนี้</p>
+                </div>
+
+            </div>
+            
+            <!-- Placeholder before selection -->
+            <div id="explore-placeholder" class="text-center py-20 flex flex-col items-center justify-center">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-map text-4xl text-gray-300"></i>
+                </div>
+                <h3 class="text-xl font-medium text-gray-600">กรุณาเลือกภูมิภาค จังหวัด และอำเภอ <br>เพื่อแสดงข้อมูลสถานที่ท่องเที่ยว</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- General Food Highlights Section -->
+    <section id="food" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">เสน่ห์อาหารไทย 4 ภาค</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">กองทัพต้องเดินด้วยท้อง มาดูกันว่าเมนูเด็ดที่พลาดไม่ได้เมื่อไปเยือนแต่ละภูมิภาคมีอะไรบ้าง</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- North Food -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1626804475297-41609ea004eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Northern Food" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">อาหารเหนือ</h3>
+                        <p class="text-gray-600 text-sm mb-3">รสชาติกลมกล่อม หอมกลิ่นเครื่องเทศอ่อนๆ นิยมทานคู่กับข้าวเหนียว</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-md">ข้าวซอย</span>
+                            <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-md">ไส้อั่ว</span>
+                            <span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-xs rounded-md">น้ำพริกหนุ่ม</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Central Food -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Central Food" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">อาหารกลาง</h3>
+                        <p class="text-gray-600 text-sm mb-3">รสชาติจัดจ้าน ครบรส เปรี้ยว หวาน มัน เค็ม เผ็ด ประณีตในการทำ</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">ผัดไทย</span>
+                            <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">ต้มยำกุ้ง</span>
+                            <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">แกงเขียวหวาน</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- NE Food -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Northeast Food" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">อาหารอีสาน</h3>
+                        <p class="text-gray-600 text-sm mb-3">รสแซ่บ นัว ด้วยปลาร้าเป็นส่วนประกอบหลัก เผ็ดจัดจ้านโดนใจ</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-red-50 text-red-700 text-xs rounded-md">ส้มตำปลาร้า</span>
+                            <span class="px-2 py-1 bg-red-50 text-red-700 text-xs rounded-md">ไก่ย่าง</span>
+                            <span class="px-2 py-1 bg-red-50 text-red-700 text-xs rounded-md">ลาบหมู</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- South Food -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1627308595229-7830f5c90683?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Southern Food" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">อาหารใต้</h3>
+                        <p class="text-gray-600 text-sm mb-3">รสชาติเข้มข้น เผ็ดร้อน จัดจ้านถึงเครื่องแกง นิยมใส่ขมิ้น</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs rounded-md">แกงไตปลา</span>
+                            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs rounded-md">คั่วกลิ้ง</span>
+                            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs rounded-md">หมูฮ้อง</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Airports Section -->
+    <section id="airports" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 pr-0 md:pr-10 mb-10 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">การเดินทางสะดวกสบาย<br>ด้วยสนามบินครอบคลุม</h2>
+                    <div class="w-20 h-1 bg-primary rounded-full mb-6"></div>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        ประเทศไทยมีระบบการคมนาคมทางอากาศที่ครอบคลุมทุกภูมิภาค ทำให้การเดินทางท่องเที่ยวไปยังจังหวัดต่างๆ เป็นเรื่องง่ายและประหยัดเวลา
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-plane text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-md font-bold text-gray-900">สนามบินศูนย์กลาง (Hubs)</h4>
+                                <p class="text-gray-600 text-sm">สุวรรณภูมิ (BKK) และ ดอนเมือง (DMK) เชื่อมต่อได้ทุกเส้นทาง</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-location-dot text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-md font-bold text-gray-900">สนามบินภูมิภาคหลัก</h4>
+                                <p class="text-gray-600 text-sm">เชียงใหม่ (CNX), ภูเก็ต (HKT), หาดใหญ่ (HDY), ขอนแก่น (KKC)</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Airplane" class="rounded-2xl shadow-xl w-full h-auto object-cover">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center hidden md:flex">
+                        <i class="fa-solid fa-passport text-3xl text-secondary mr-3"></i>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">พร้อมให้บริการ</p>
+                            <p class="font-bold text-gray-900">กว่า 30+ สนามบินทั่วไทย</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-map-location-dot text-primary text-3xl mr-2"></i>
+                        <span class="font-bold text-2xl text-white">Thai<span class="text-primary">Travel</span></span>
+                    </div>
+                    <p class="text-gray-400 mt-2 max-w-sm">เว็บไซต์แนะนำสถานที่ท่องเที่ยวทั่วประเทศไทย รวบรวมข้อมูลครบจบในที่เดียว</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/anas.wangoh.168937" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white text-xl transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white text-xl transition"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white text-xl transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2026 ThaiTravel. All rights reserved.
+                </p>
+                <div class="text-sm font-medium">
+                    <span class="text-gray-400">พัฒนาและออกแบบเว็บไซต์โดย : </span>
+                    <span class="text-primary font-bold text-base">Anas Wangoh</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Interaction Logic -->
+    <script>
+        // 1. Mock Database (อัปเดตข้อมูลภาคละ 10 จังหวัด + ประวัติ + แก้ไขรูปภาพ)
+        const db = {
+            north: {
+                name: "ภาคเหนือ",
+                provinces: {
+                    chiangmai: {
+                        name: "เชียงใหม่", airport: "สนามบินนานาชาติเชียงใหม่ (CNX)", food: "ข้าวซอย, ไส้อั่ว, น้ำพริกหนุ่ม",
+                        history: "อดีตราชธานีของอาณาจักรล้านนา ก่อตั้งโดยพญามังราย มีอายุเก่าแก่กว่า 700 ปี โดดเด่นด้วยวัฒนธรรม ประเพณีดั้งเดิม และธรรมชาติที่สวยงาม",
+                        districts: {
+                            mueang: { name: "อำเภอเมืองเชียงใหม่", attractions: [{ name: "วัดพระธาตุดอยสุเทพ", desc: "สิ่งศักดิ์สิทธิ์คู่บ้านคู่เมืองเชียงใหม่", img: "https://images.unsplash.com/photo-1580100586938-02822d99c4a4?auto=format&fit=crop&w=600&q=80" }, { name: "ประตูท่าแพ", desc: "กำแพงเมืองโบราณ แลนด์มาร์คสำคัญ", img: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=600&q=80" }] },
+                            chomthong: { name: "อำเภอจอมทอง", attractions: [{ name: "อุทยานแห่งชาติดอยอินทนนท์", desc: "จุดสูงสุดแห่งสยาม อากาศหนาวเย็นตลอดปี", img: "https://images.unsplash.com/photo-1559160581-4465dfec01b5?auto=format&fit=crop&w=600&q=80" }] }
+                        }
+                    },
+                    chiangrai: {
+                        name: "เชียงราย", airport: "สนามบินแม่ฟ้าหลวง (CEI)", food: "น้ำพริกอ่อง, แกงฮังเล",
+                        history: "เมืองเก่าแก่ที่สร้างขึ้นโดยพญามังราย ก่อนย้ายราชธานีไปเชียงใหม่ ปัจจุบันเป็นศูนย์กลางศิลปะร่วมสมัยของภาคเหนือ",
+                        districts: { mueang: { name: "อำเภอเมืองเชียงราย", attractions: [{ name: "วัดร่องขุ่น", desc: "ศิลปะปูนปั้นสีขาววิจิตรตระการตา", img: "https://images.unsplash.com/photo-1582468546235-9bf31e5bc4a1?auto=format&fit=crop&w=600&q=80" }] } }
+                    },
+                    lampang: { name: "ลำปาง", airport: "สนามบินลำปาง (LPT)", food: "ข้าวแต๋น, แกงโฮะ", history: "นครเขลางค์ เมืองแห่งรถม้าและอารยธรรมล้านนาโบราณที่ไม่เคยเป็นเมืองขึ้นของพม่า", districts: { mueang: { name: "อำเภอเมืองลำปาง", attractions: [{ name: "วัดพระธาตุลำปางหลวง", desc: "พระธาตุคู่บ้านคู่เมืองลำปาง", img: "https://images.unsplash.com/photo-1603504824388-372079bb07fb?auto=format&fit=crop&w=600&q=80" }] } } },
+                    lamphun: { name: "ลำพูน", airport: "เดินทางผ่าน CNX", food: "ลำไย, แกงแค", history: "อดีตอาณาจักรหริภุญชัยที่เจริญรุ่งเรืองและเก่าแก่ที่สุดในภาคเหนือ มีอายุยาวนานกว่า 1,300 ปี", districts: { mueang: { name: "อำเภอเมืองลำพูน", attractions: [{ name: "วัดพระธาตุหริภุญชัย", desc: "ปูชนียสถานสำคัญของภาคเหนือ", img: "https://images.unsplash.com/photo-1590489953835-50e50f3b90b8?auto=format&fit=crop&w=600&q=80" }] } } },
+                    maehongson: { name: "แม่ฮ่องสอน", airport: "สนามบินแม่ฮ่องสอน (HGN)", food: "ถั่วเน่า, อาหารไทใหญ่", history: "เมืองสามหมอกที่มีความโดดเด่นทางชาติพันธุ์และธรรมชาติ ก่อตั้งจากการเป็นแคมป์ช้างป่าในอดีต", districts: { mueang: { name: "อำเภอเมืองแม่ฮ่องสอน", attractions: [{ name: "วัดพระธาตุดอยกองมู", desc: "ชมวิวเมืองแม่ฮ่องสอนจากมุมสูง", img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=600&q=80" }] } } },
+                    phayao: { name: "พะเยา", airport: "เดินทางผ่าน CEI", food: "ปลาส้มพะเยา", history: "อดีตอาณาจักรภูกามยาว รุ่งเรืองในยุคพญางำเมือง มีกว๊านพะเยาเป็นแหล่งน้ำสำคัญ", districts: { mueang: { name: "อำเภอเมืองพะเยา", attractions: [{ name: "กว๊านพะเยา", desc: "ทะเลสาบน้ำจืดขนาดใหญ่ที่สุดในภาคเหนือ", img: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" }] } } },
+                    phrae: { name: "แพร่", airport: "สนามบินแพร่ (PRH)", food: "ขนมจีนน้ำย้อย", history: "นครโกศัย เมืองโบราณที่มีชื่อเสียงด้านป่าไม้สักและการทำไม้ในยุคสัมปทานป่าไม้", districts: { mueang: { name: "อำเภอเมืองแพร่", attractions: [{ name: "คุ้มวงศ์บุรี", desc: "เรือนไม้สักทองสีชมพูอายุกว่าร้อยปี", img: "https://images.unsplash.com/photo-1628155986872-9b2f676f6b0f?auto=format&fit=crop&w=600&q=80" }] } } },
+                    nan: { name: "น่าน", airport: "สนามบินน่านนคร (NNT)", food: "ไก่ทอดมะแขว่น", history: "อดีตนครรัฐอิสระ นันทบุรีศรีนครน่าน โดดเด่นด้วยศิลปะไทลื้อและจิตรกรรมฝาผนังล้ำค่า", districts: { mueang: { name: "อำเภอเมืองน่าน", attractions: [{ name: "วัดภูมินทร์", desc: "ชมภาพจิตรกรรมฝาผนัง ปู่ม่านย่าม่าน", img: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=600&q=80" }] } } },
+                    uttaradit: { name: "อุตรดิตถ์", airport: "เดินทางผ่าน PRH หรือ THS", food: "ลางสาด, ทุเรียนหลงลับแล", history: "เมืองท่าสำคัญในอดีต (บางโพ) สมัยอยุธยาและเป็นดินแดนถิ่นกำเนิดของพระยาพิชัยดาบหัก", districts: { mueang: { name: "อำเภอเมืองอุตรดิตถ์", attractions: [{ name: "อนุสาวรีย์พระยาพิชัยดาบหัก", desc: "วีรบุรุษผู้กล้าแห่งอุตรดิตถ์", img: "https://images.unsplash.com/photo-1569300693246-8149e3cb1e5b?auto=format&fit=crop&w=600&q=80" }] } } },
+                    tak: { name: "ตาก", airport: "สนามบินแม่สอด (MAQ)", food: "เมี่ยงคำ, อาหารกะเหรี่ยง", history: "หัวเมืองหน้าด่านสำคัญทางตะวันตกตั้งแต่สมัยสุโขทัย สมเด็จพระเจ้าตากสินมหาราชเคยเป็นเจ้าเมือง", districts: { mueang: { name: "อำเภอเมืองตาก", attractions: [{ name: "เขื่อนภูมิพล", desc: "เขื่อนคอนกรีตโค้งที่ใหญ่ที่สุดในไทย", img: "https://images.unsplash.com/photo-1549429532-6101037f374c?auto=format&fit=crop&w=600&q=80" }] } } }
+                }
+            },
+            central: {
+                name: "ภาคกลาง",
+                provinces: {
+                    bangkok: {
+                        name: "กรุงเทพมหานคร", airport: "สุวรรณภูมิ (BKK) / ดอนเมือง (DMK)", food: "ผัดไทย, ต้มยำกุ้ง, สตรีทฟู้ด",
+                        history: "ราชธานีของไทยในสมัยรัตนโกสินทร์ สถาปนาเมื่อปี พ.ศ. 2325 โดยพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช",
+                        districts: {
+                            phranakhon: { name: "เขตพระนคร", attractions: [{ name: "วัดพระแก้ว", desc: "วัดคู่บ้านคู่เมือง สถาปัตยกรรมวิจิตรตระการตา", img: "https://images.unsplash.com/photo-1582468546235-9bf31e5bc4a1?auto=format&fit=crop&w=600&q=80" }] },
+                            pathumwan: { name: "เขตปทุมวัน", attractions: [{ name: "หอศิลป์กรุงเทพฯ (BACC)", desc: "ศูนย์กลางงานศิลปะใจกลางสยาม", img: "https://images.unsplash.com/photo-1583592182276-88b598b9e6c4?auto=format&fit=crop&w=600&q=80" }] }
+                        }
+                    },
+                    ayutthaya: { name: "พระนครศรีอยุธยา", airport: "เดินทางผ่าน DMK", food: "กุ้งแม่น้ำเผา, โรตีสายไหม", history: "ราชธานีเก่าของไทยที่มีอายุยาวนานถึง 417 ปี ศูนย์กลางการค้าโลกในอดีต ปัจจุบันเป็นมรดกโลก", districts: { mueang: { name: "อำเภอพระนครศรีอยุธยา", attractions: [{ name: "อุทยานประวัติศาสตร์อยุธยา", desc: "มรดกโลกทางวัฒนธรรม ชมซากโบราณสถาน", img: "https://images.unsplash.com/photo-1579736561146-24ba0da6dc20?auto=format&fit=crop&w=600&q=80" }] } } },
+                    nonthaburi: { name: "นนทบุรี", airport: "เดินทางผ่าน DMK", food: "ทุเรียนนนท์, อาหารมอญเกาะเกร็ด", history: "เมืองหน้าด่านทางน้ำสมัยอยุธยา อุดมสมบูรณ์ด้วยสวนผลไม้และมีวิถีชีวิตริมน้ำดั้งเดิม", districts: { pakkret: { name: "อำเภอปากเกร็ด", attractions: [{ name: "เกาะเกร็ด", desc: "ชุมชนมอญ เครื่องปั้นดินเผา และของอร่อย", img: "https://images.unsplash.com/photo-1627471987545-0d603a116b47?auto=format&fit=crop&w=600&q=80" }] } } },
+                    pathumthani: { name: "ปทุมธานี", airport: "เดินทางผ่าน DMK", food: "ก๋วยเตี๋ยวเรือรังสิต", history: "เมืองสามโคก ถิ่นฐานดั้งเดิมของชาวมอญที่อพยพมาพึ่งพระบรมโพธิสมภารในสมัยอยุธยา", districts: { khlongluang: { name: "อำเภอคลองหลวง", attractions: [{ name: "พิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ", desc: "ตึกลูกเต๋า แหล่งเรียนรู้วิทยาศาสตร์", img: "https://images.unsplash.com/photo-1518365050014-70fe740bb568?auto=format&fit=crop&w=600&q=80" }] } } },
+                    samutprakan: { name: "สมุทรปราการ", airport: "สนามบินสุวรรณภูมิ (BKK)", food: "ปลาสลิดบางบ่อ", history: "เมืองปากน้ำ สร้างขึ้นเพื่อเป็นเมืองหน้าด่านป้องกันข้าศึกทางทะเล มีป้อมปราการโบราณมากมาย", districts: { mueang: { name: "อำเภอเมืองสมุทรปราการ", attractions: [{ name: "เมืองโบราณ", desc: "พิพิธภัณฑ์กลางแจ้งที่ใหญ่ที่สุดในโลก", img: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=600&q=80" }] } } },
+                    nakhonpathom: { name: "นครปฐม", airport: "เดินทางผ่าน BKK/DMK", food: "ข้าวหมูแดง, ส้มโอเพชรน้ำผึ้ง", history: "เมืองโบราณสมัยทวารวดี ดินแดนแรกที่รับพระพุทธศาสนาเข้ามาในสุวรรณภูมิ", districts: { mueang: { name: "อำเภอเมืองนครปฐม", attractions: [{ name: "องค์พระปฐมเจดีย์", desc: "ปูชนียสถานสำคัญและใหญ่ที่สุดในไทย", img: "https://images.unsplash.com/photo-1590489953835-50e50f3b90b8?auto=format&fit=crop&w=600&q=80" }] } } },
+                    samutsakhon: { name: "สมุทรสาคร", airport: "เดินทางผ่าน BKK/DMK", food: "อาหารทะเลมหาชัย", history: "เมืองท่าจีน ชุมชนการค้าและประมงเก่าแก่ตั้งแต่สมัยอยุธยาตอนต้น เป็นแหล่งอาหารทะเลสำคัญ", districts: { mueang: { name: "อำเภอเมืองสมุทรสาคร", attractions: [{ name: "ตลาดมหาชัย", desc: "แหล่งรวมอาหารทะเลสดๆ ขนาดใหญ่", img: "https://images.unsplash.com/photo-1533654793824-dc7951a7be29?auto=format&fit=crop&w=600&q=80" }] } } },
+                    samutsongkhram: { name: "สมุทรสงคราม", airport: "เดินทางผ่าน BKK/DMK", food: "ปลาทูแม่กลอง", history: "เมืองแม่กลอง อดีตแขวงหนึ่งของราชบุรี เป็นเมืองประสูติของรัชกาลที่ 2 และเมืองแห่งสายน้ำ", districts: { amphawa: { name: "อำเภออัมพวา", attractions: [{ name: "ตลาดน้ำอัมพวา", desc: "ตลาดน้ำยามเย็นสุดคลาสสิก", img: "https://images.unsplash.com/photo-1600122971360-15bd163625b5?auto=format&fit=crop&w=600&q=80" }] } } },
+                    saraburi: { name: "สระบุรี", airport: "เดินทางผ่าน DMK", food: "กะหรี่ปั๊บ", history: "เมืองสำคัญสมัยอยุธยา เป็นจุดแวะพักและมีรอยพระพุทธบาทที่ค้นพบในสมัยพระเจ้าทรงธรรม", districts: { muaklek: { name: "อำเภอมวกเหล็ก", attractions: [{ name: "น้ำตกเจ็ดสาวน้อย", desc: "น้ำตกสวยงามร่มรื่น เหมาะแก่การพักผ่อน", img: "https://images.unsplash.com/photo-1588619616213-90cd6fc26ef1?auto=format&fit=crop&w=600&q=80" }] } } },
+                    lopburi: { name: "ลพบุรี", airport: "เดินทางผ่าน DMK", food: "ไข่เค็มดินสอพอง", history: "ละโว้ เมืองเก่าแก่ตั้งแต่ยุคก่อนประวัติศาสตร์ และเป็นราชธานีแห่งที่สองในสมัยสมเด็จพระนารายณ์มหาราช", districts: { mueang: { name: "อำเภอเมืองลพบุรี", attractions: [{ name: "พระปรางค์สามยอด", desc: "โบราณสถานศิลปะขอม และฝูงลิง", img: "https://images.unsplash.com/photo-1565116524967-0c7f216892cc?auto=format&fit=crop&w=600&q=80" }] } } }
+                }
+            },
+            northeast: {
+                name: "ภาคตะวันออกเฉียงเหนือ",
+                provinces: {
+                    khonkaen: {
+                        name: "ขอนแก่น", airport: "สนามบินขอนแก่น (KKC)", food: "ไก่ย่างเขาสวนกวาง, ส้มตำ",
+                        history: "เมืองที่เริ่มก่อตั้งในสมัยรัชกาลที่ 1 ปัจจุบันเป็นศูนย์กลางความเจริญ การศึกษา และเศรษฐกิจของภาคอีสาน",
+                        districts: {
+                            mueang: { name: "อำเภอเมืองขอนแก่น", attractions: [{ name: "พระมหาธาตุแก่นนคร", desc: "พระธาตุ 9 ชั้นริมบึงแก่นนคร", img: "https://images.unsplash.com/photo-1616428781489-f538e1b106be?auto=format&fit=crop&w=600&q=80" }] },
+                            phuwiang: { name: "อำเภอภูเวียง", attractions: [{ name: "พิพิธภัณฑ์ไดโนเสาร์ภูเวียง", desc: "แหล่งเรียนรู้ซากฟอสซิลไดโนเสาร์แห่งแรกในไทย", img: "https://images.unsplash.com/photo-1518365050014-70fe740bb568?auto=format&fit=crop&w=600&q=80" }] }
+                        }
+                    },
+                    nakhonratchasima: { name: "นครราชสีมา (โคราช)", airport: "เดินทางผ่าน BKK/DMK", food: "ผัดหมี่โคราช", history: "หน้าด่านสำคัญของอีสานตั้งแต่สมัยอยุธยา เมืองของวีรสตรีท้าวสุรนารี (ย่าโม)", districts: { pakchong: { name: "อำเภอปากช่อง", attractions: [{ name: "อุทยานแห่งชาติเขาใหญ่", desc: "มรดกโลกทางธรรมชาติ อากาศดีใกล้กรุง", img: "https://images.unsplash.com/photo-1549429532-6101037f374c?auto=format&fit=crop&w=600&q=80" }] } } },
+                    udonthani: { name: "อุดรธานี", airport: "สนามบินอุดรธานี (UTH)", food: "แหนมเนือง", history: "ก่อตั้งโดยกรมหลวงประจักษ์ศิลปาคม อดีตศูนย์กลางทหารช่วงสงครามเวียดนาม มีแหล่งมรดกโลกบ้านเชียง", districts: { kumphawapi: { name: "อำเภอกุมภวาปี", attractions: [{ name: "ทะเลบัวแดง", desc: "ล่องเรือชมดอกบัวแดงบานสะพรั่งในช่วงฤดูหนาว", img: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" }] } } },
+                    ubonratchathani: { name: "อุบลราชธานี", airport: "สนามบินอุบลราชธานี (UBP)", food: "หมูยอ, ก๋วยจั๊บญวน", history: "เมืองนักปราชญ์ ดินแดนที่รับแสงตะวันเป็นแห่งแรกของไทย ก่อตั้งโดยกลุ่มเจ้าองค์นกจากเวียงจันทน์", districts: { khongchiam: { name: "อำเภอโขงเจียม", attractions: [{ name: "ผาแต้ม", desc: "ชมพระอาทิตย์ขึ้นก่อนใครในสยาม และภาพเขียนสีประวัติศาสตร์", img: "https://images.unsplash.com/photo-1569300693246-8149e3cb1e5b?auto=format&fit=crop&w=600&q=80" }] } } },
+                    buriram: { name: "บุรีรัมย์", airport: "สนามบินบุรีรัมย์ (BFV)", food: "ลูกชิ้นยืนกิน", history: "ดินแดนภูเขาไฟและปราสาทหินโบราณ อดีตศูนย์กลางอารยธรรมขอมที่สำคัญในภาคอีสานตอนล่าง", districts: { mueang: { name: "อำเภอเมืองบุรีรัมย์", attractions: [{ name: "ปราสาทพนมรุ้ง", desc: "ความงดงามของปราสาทหินและปรากฏการณ์พระอาทิตย์ลอดช่องประตู", img: "https://images.unsplash.com/photo-1603504824388-372079bb07fb?auto=format&fit=crop&w=600&q=80" }] } } },
+                    surin: { name: "สุรินทร์", airport: "เดินทางผ่าน BFV", food: "ข้าวหอมมะลิ", history: "เมืองถิ่นฐานของชาวกูย (ส่วย) ที่มีความชำนาญในการคล้องและฝึกช้างมาแต่โบราณ", districts: { tha_tum: { name: "อำเภอท่าตูม", attractions: [{ name: "หมู่บ้านช้างตากลาง", desc: "ศูนย์คชศึกษา เรียนรู้วิถีชีวิตคนกับช้าง", img: "https://images.unsplash.com/photo-1549429532-6101037f374c?auto=format&fit=crop&w=600&q=80" }] } } },
+                    sisaket: { name: "ศรีสะเกษ", airport: "เดินทางผ่าน UBP", food: "ไก่ย่างไม้มะดัน", history: "อดีตเมืองขุขันธ์ ดินแดนรอยต่อวัฒนธรรมขอม มีปราสาทหินและศิลปะเก่าแก่มากมาย", districts: { kantharalak: { name: "อำเภอกันทรลักษ์", attractions: [{ name: "ผามออีแดง", desc: "จุดชมวิวชายแดนไทย-กัมพูชา สวยงามอลังการ", img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=600&q=80" }] } } },
+                    roiet: { name: "ร้อยเอ็ด", airport: "สนามบินร้อยเอ็ด (ROI)", food: "ตำซั่ว", history: "สาเกตนคร เมืองใหญ่ในอดีตที่มีประตูเมืองถึง 11 ประตู เป็นอู่ข้าวอู่น้ำของทุ่งกุลาร้องไห้", districts: { mueang: { name: "อำเภอเมืองร้อยเอ็ด", attractions: [{ name: "บึงพลาญชัย", desc: "เกาะกลางน้ำ แหล่งพักผ่อนใจกลางเมือง", img: "https://images.unsplash.com/photo-1616428781489-f538e1b106be?auto=format&fit=crop&w=600&q=80" }] } } },
+                    mahasarakham: { name: "มหาสารคาม", airport: "เดินทางผ่าน ROI", food: "มันแกวบรบือ", history: "ตักสิลาแห่งอีสาน แยกตัวมาจากร้อยเอ็ด เป็นศูนย์กลางการศึกษาและวัฒนธรรมของภูมิภาค", districts: { mueang: { name: "อำเภอเมืองมหาสารคาม", attractions: [{ name: "พระธาตุนาดูน", desc: "พุทธมณฑลอีสาน ศูนย์รวมจิตใจของชาวพุทธ", img: "https://images.unsplash.com/photo-1590489953835-50e50f3b90b8?auto=format&fit=crop&w=600&q=80" }] } } },
+                    nongkhai: { name: "หนองคาย", airport: "เดินทางผ่าน UTH", food: "แดงแหนมเนือง", history: "เมืองริมฝั่งโขงที่มีความผูกพันกับตำนานพญานาค และเป็นจุดเชื่อมต่อสำคัญการค้ากับสปป.ลาว", districts: { mueang: { name: "อำเภอเมืองหนองคาย", attractions: [{ name: "ศาลาแก้วกู่", desc: "อุทยานเทวาลัย รูปปั้นปูนปั้นทางศาสนาสุดอลังการ", img: "https://images.unsplash.com/photo-1582468546235-9bf31e5bc4a1?auto=format&fit=crop&w=600&q=80" }] } } }
+                }
+            },
+            south: {
+                name: "ภาคใต้",
+                provinces: {
+                    phuket: {
+                        name: "ภูเก็ต", airport: "สนามบินนานาชาติภูเก็ต (HKT)", food: "หมูฮ้อง, หมี่ฮกเกี้ยน",
+                        history: "อดีตเมืองท่าการค้าแร่ดีบุกที่สำคัญ รุ่งเรืองด้วยวัฒนธรรมผสมผสานชิโน-โปรตุกีส (ชาวจีนเปอรานากัน)",
+                        districts: {
+                            mueang: { name: "อำเภอเมืองภูเก็ต", attractions: [{ name: "ย่านเมืองเก่า", desc: "ตึกชิโนโปรตุกีสหลากสี", img: "https://images.unsplash.com/photo-1589417834166-2679ff15e7fc?auto=format&fit=crop&w=600&q=80" }] },
+                            kathu: { name: "อำเภอกะทู้", attractions: [{ name: "หาดป่าตอง", desc: "ชายหาดชื่อดังระดับโลก", img: "https://images.unsplash.com/photo-1585868662923-289c0bba6d4b?auto=format&fit=crop&w=600&q=80" }] }
+                        }
+                    },
+                    krabi: { name: "กระบี่", airport: "สนามบินกระบี่ (KBV)", food: "หอยชักตีน", history: "เมืองท่าโบราณ โดดเด่นด้วยภูเขาหินปูนสลับซับซ้อน ทะเลสวยงาม และร่องรอยมนุษย์ยุคก่อนประวัติศาสตร์", districts: { mueang: { name: "อำเภอเมืองกระบี่", attractions: [{ name: "อ่าวนาง", desc: "ศูนย์กลางการท่องเที่ยวและจุดต่อเรือไปเกาะต่างๆ", img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=600&q=80" }] } } },
+                    phangnga: { name: "พังงา", airport: "เดินทางผ่าน HKT", food: "เต้าส้อ", history: "เมืองแร่เก่าแก่ที่อุดมสมบูรณ์ มีภูมิประเทศเป็นภูเขา อ่าว และเกาะที่สวยงามระดับโลกเช่นอ่าวพังงา", districts: { takuapa: { name: "อำเภอตะกั่วป่า", attractions: [{ name: "เขาหลัก", desc: "หาดทรายสวยงามและจุดดำน้ำระดับโลก", img: "https://images.unsplash.com/photo-1510484551109-1a067ff250c9?auto=format&fit=crop&w=600&q=80" }] } } },
+                    suratthani: { name: "สุราษฎร์ธานี", airport: "สนามบินสุราษฎร์ธานี (URT)", food: "หอยนางรม, ไข่เค็มไชยา", history: "เมืองร้อยเกาะ อดีตศูนย์กลางอาณาจักรศรีวิชัยที่เจริญรุ่งเรืองทางพุทธศาสนาและการค้าทางทะเล", districts: { ko_samui: { name: "อำเภอเกาะสมุย", attractions: [{ name: "เกาะสมุย", desc: "สวรรค์อ่าวไทย หาดทรายขาวและน้ำทะเลใส", img: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" }] } } },
+                    nakhonsithammarat: { name: "นครศรีธรรมราช", airport: "สนามบินนครศรีธรรมราช (NST)", food: "ขนมจีนน้ำยาปักษ์ใต้", history: "อดีตศูนย์กลางทางพุทธศาสนาและอาณาจักรตามพรลิงค์ที่ยิ่งใหญ่ที่สุดในคาบสมุทรมลายู", districts: { mueang: { name: "อำเภอเมืองนครศรีธรรมราช", attractions: [{ name: "วัดพระมหาธาตุวรมหาวิหาร", desc: "สิ่งศักดิ์สิทธิ์คู่เมืองนครฯ", img: "https://images.unsplash.com/photo-1603504824388-372079bb07fb?auto=format&fit=crop&w=600&q=80" }] } } },
+                    songkhla: { name: "สงขลา", airport: "สนามบินหาดใหญ่ (HDY)", food: "ไก่ทอดหาดใหญ่", history: "สิงขระนคร แหล่งหลอมรวมวัฒนธรรมไทย จีน และมุสลิม มีความเจริญทางการค้ามาแต่โบราณ", districts: { hatyai: { name: "อำเภอหาดใหญ่", attractions: [{ name: "ตลาดกิมหยง", desc: "แหล่งช้อปปิ้งของฝากชื่อดัง", img: "https://images.unsplash.com/photo-1600122971360-15bd163625b5?auto=format&fit=crop&w=600&q=80" }] } } },
+                    trang: { name: "ตรัง", airport: "สนามบินตรัง (TST)", food: "หมูย่างเมืองตรัง, ติ่มซำ", history: "เมืองท่าการค้าฝั่งอันดามัน และเป็นจุดเริ่มต้นของการนำต้นยางพารามาปลูกเป็นแห่งแรกในไทย", districts: { sikao: { name: "อำเภอสิเกา", attractions: [{ name: "หาดปากเมง", desc: "ประตูสู่ทะเลตรังและถ้ำมรกต", img: "https://images.unsplash.com/photo-1569300693246-8149e3cb1e5b?auto=format&fit=crop&w=600&q=80" }] } } },
+                    satun: { name: "สตูล", airport: "เดินทางผ่าน HDY", food: "โรตีชาชัก", history: "อดีตมณฑลไทรบุรี มีความโดดเด่นทางธรณีวิทยา (อุทยานธรณีโลก) และเป็นเมืองสงบที่สวยงาม", districts: { mueang: { name: "อำเภอเมืองสตูล", attractions: [{ name: "เกาะหลีเป๊ะ", desc: "มัลดีฟส์เมืองไทย น้ำใสปะการังสวย", img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=600&q=80" }] } } },
+                    chumphon: { name: "ชุมพร", airport: "สนามบินชุมพร (CJM)", food: "กาแฟโรบัสต้า", history: "ประตูสู่ภาคใต้ อดีตเมืองหน้าด่านรับศึกจากพม่า และเป็นที่ตั้งอนุสรณ์สถานกรมหลวงชุมพรเขตอุดมศักดิ์", districts: { pathio: { name: "อำเภอปะทิว", attractions: [{ name: "หาดทุ่งวัวแล่น", desc: "หาดทรายขาวละเอียด ทอดตัวยาวเงียบสงบ", img: "https://images.unsplash.com/photo-1510484551109-1a067ff250c9?auto=format&fit=crop&w=600&q=80" }] } } },
+                    ranong: { name: "ระนอง", airport: "สนามบินระนอง (UNN)", food: "ซาลาเปาทับหลี", history: "อดีตเมืองหน้าด่านและแหล่งทำแร่ดีบุก มีฝนตกชุกที่สุดในประเทศไทย (เมืองฝนแปดแดดสี่)", districts: { mueang: { name: "อำเภอเมืองระนอง", attractions: [{ name: "บ่อน้ำร้อนรักษะวาริน", desc: "แช่น้ำแร่ธรรมชาติเพื่อสุขภาพ", img: "https://images.unsplash.com/photo-1588619616213-90cd6fc26ef1?auto=format&fit=crop&w=600&q=80" }] } } },
+                    pattani: { 
+                        name: "ปัตตานี", airport: "เดินทางผ่าน HDY หรือ NAW", food: "ไก่ย่างกอและ, ข้าวยำ", history: "อดีตอาณาจักรลังกาสุกะ ศูนย์กลางการค้าและศาสนาอิสลามที่สำคัญ โดดเด่นด้วยพหุวัฒนธรรม", 
+                        districts: { 
+                            mueang: { name: "อำเภอเมืองปัตตานี", attractions: [
+                                { name: "หาดรูสะมิแล", desc: "หาดทรายทอดยาวบรรยากาศร่มรื่น", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
+                                { name: "ศาลเจ้าแม่ลิ้มกอเหนี่ยว", desc: "สิ่งศักดิ์สิทธิ์คู่เมืองปัตตานี ศูนย์รวมจิตใจของชาวไทยเชื้อสายจีน", img: "https://images.unsplash.com/photo-1549886071-705b736b47c6?auto=format&fit=crop&w=600&q=80" },
+                                { name: "มัสยิดกลางจังหวัดปัตตานี", desc: "มัสยิดที่สวยงามที่สุดแห่งหนึ่งในไทย สถาปัตยกรรมคล้ายทัชมาฮาล", img: "https://images.unsplash.com/photo-1585121307767-1959775cf04b?auto=format&fit=crop&w=600&q=80" }
+                            ] } 
+                        } 
+                    },
+                    yala: { 
+                        name: "ยะลา", airport: "สนามบินเบตง (BTZ) / เดินทางผ่าน HDY", food: "ไก่เบตง, หมี่เหลืองเบตง", history: "เมืองใต้สุดสยาม ผังเมืองสวยงามที่สุดในประเทศ โดดเด่นด้วยความสมบูรณ์ของป่าไม้และทะเลหมอก", 
+                        districts: { 
+                            betong: { name: "อำเภอเบตง", attractions: [
+                                { name: "ทะเลหมอกอัยเยอร์เวง", desc: "จุดชมทะเลหมอกที่สวยงามตลอดทั้งปี มีสกายวอล์คพื้นกระจก", img: "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80" },
+                                { name: "ฆูนุงซีลีปัต", desc: "ยอดเขาที่สามารถชมวิวทะเลหมอกได้แบบ 360 องศา", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" }
+                            ] } 
+                        } 
+                    },
+                    narathiwat: { 
+                        name: "นราธิวาส", airport: "สนามบินนราธิวาส (NAW)", food: "ข้าวยำ, อาเก๊าะ", history: "เมืองบางนรา ปลายด้ามขวานไทย อุดมสมบูรณ์ด้วยป่าพรุและวัฒนธรรมไทยมุสลิมดั้งเดิม", 
+                        districts: { 
+                            mueang: { name: "อำเภอเมืองนราธิวาส", attractions: [{ name: "อุทยานแห่งชาติอ่าวมะนาว-เขาตันหยง", desc: "ชายหาดสวยงามสลับกับโขดหิน และป่าสงวนที่อุดมสมบูรณ์", img: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" }] },
+                            bacho: { name: "อำเภอบาเจาะ", attractions: [{ name: "มัสยิดวาดีลฮูเซ็น (มัสยิด 300 ปี)", desc: "มัสยิดไม้เก่าแก่ ศิลปะผสมผสานมลายู จีน และไทย", img: "https://images.unsplash.com/photo-1566807810034-cb5faaa4e0fb?auto=format&fit=crop&w=600&q=80" }] }
+                        } 
+                    }
+                }
+            }
+        };
+
+        // 2. UI Logic
+        const regionSelect = document.getElementById('region-select');
+        const provinceSelect = document.getElementById('province-select');
+        const districtSelect = document.getElementById('district-select');
+        
+        const placeholderArea = document.getElementById('explore-placeholder');
+        const resultsArea = document.getElementById('results-area');
+        
+        // Element bindings
+        const resLocationTitle = document.getElementById('res-location-title');
+        const resFood = document.getElementById('res-food');
+        const resAirport = document.getElementById('res-airport');
+        const resHistory = document.getElementById('res-history'); // เพิ่ม binding สำหรับประวัติ
+        const attractionsGrid = document.getElementById('attractions-grid');
+        const noAttractions = document.getElementById('no-attractions');
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'bg-white/95');
+                nav.classList.remove('bg-white/90', 'shadow-sm');
+            } else {
+                nav.classList.remove('shadow-md', 'bg-white/95');
+                nav.classList.add('bg-white/90', 'shadow-sm');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Region Change Event
+        regionSelect.addEventListener('change', (e) => {
+            const regionKey = e.target.value;
+            
+            // Reset downstream
+            provinceSelect.innerHTML = '<option value="">-- เลือกจังหวัด --</option>';
+            districtSelect.innerHTML = '<option value="">-- เลือกอำเภอ --</option>';
+            districtSelect.disabled = true;
+            districtSelect.classList.add('bg-gray-100');
+            
+            hideResults();
+
+            if (regionKey && db[regionKey]) {
+                const provinces = db[regionKey].provinces;
+                for (const provKey in provinces) {
+                    const opt = document.createElement('option');
+                    opt.value = provKey;
+                    opt.textContent = provinces[provKey].name;
+                    provinceSelect.appendChild(opt);
+                }
+                provinceSelect.disabled = false;
+                provinceSelect.classList.remove('bg-gray-100');
+            } else {
+                provinceSelect.disabled = true;
+                provinceSelect.classList.add('bg-gray-100');
+            }
+        });
+
+        // Province Change Event
+        provinceSelect.addEventListener('change', (e) => {
+            const regionKey = regionSelect.value;
+            const provKey = e.target.value;
+            
+            // Reset downstream
+            districtSelect.innerHTML = '<option value="">-- เลือกอำเภอ --</option>';
+            hideResults();
+
+            if (regionKey && provKey && db[regionKey].provinces[provKey]) {
+                const districts = db[regionKey].provinces[provKey].districts;
+                for (const distKey in districts) {
+                    const opt = document.createElement('option');
+                    opt.value = distKey;
+                    opt.textContent = districts[distKey].name;
+                    districtSelect.appendChild(opt);
+                }
+                districtSelect.disabled = false;
+                districtSelect.classList.remove('bg-gray-100');
+            } else {
+                districtSelect.disabled = true;
+                districtSelect.classList.add('bg-gray-100');
+            }
+        });
+
+        // District Change Event
+        districtSelect.addEventListener('change', (e) => {
+            const regionKey = regionSelect.value;
+            const provKey = provinceSelect.value;
+            const distKey = e.target.value;
+
+            if (regionKey && provKey && distKey) {
+                const provinceData = db[regionKey].provinces[provKey];
+                const districtData = provinceData.districts[distKey];
+                
+                showResults(provinceData, districtData);
+            } else {
+                hideResults();
+            }
+        });
+
+        function showResults(provinceData, districtData) {
+            // Hide placeholder, show results area
+            placeholderArea.classList.add('hidden');
+            resultsArea.classList.remove('hidden');
+            
+            // Re-trigger animation
+            resultsArea.classList.remove('fade-in');
+            void resultsArea.offsetWidth; // trigger reflow
+            resultsArea.classList.add('fade-in');
+
+            // Populate Info
+            resLocationTitle.textContent = `${provinceData.name} - ${districtData.name}`;
+            resFood.textContent = provinceData.food;
+            resAirport.textContent = provinceData.airport;
+            resHistory.textContent = provinceData.history || 'ไม่มีข้อมูลประวัติในขณะนี้'; // แสดงประวัติ
+
+            // Render Attractions
+            attractionsGrid.innerHTML = '';
+            
+            if (districtData.attractions && districtData.attractions.length > 0) {
+                noAttractions.classList.add('hidden');
+                attractionsGrid.classList.remove('hidden');
+                
+                districtData.attractions.forEach((attr, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100';
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    card.classList.add('fade-in');
+                    
+                    card.innerHTML = `
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="${attr.img}" alt="${attr.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded text-xs font-bold text-primary">
+                                แนะนำ <i class="fa-solid fa-star text-secondary"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">${attr.name}</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">${attr.desc}</p>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(attr.name)}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex text-primary font-medium text-sm hover:text-blue-800 transition items-center">
+                                ดูแผนที่ <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    `;
+                    attractionsGrid.appendChild(card);
+                });
+            } else {
+                attractionsGrid.classList.add('hidden');
+                noAttractions.classList.remove('hidden');
+            }
+        }
+
+        function hideResults() {
+            placeholderArea.classList.remove('hidden');
+            resultsArea.classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
